@@ -1,0 +1,166 @@
+@if (loading) { <app-spinner [centered]="true" /> }
+
+@if (showDeleteMilestoneConfirm) {
+  <app-confirm-dialog
+    title="Supprimer le jalon"
+    message="Cette action est irréversible. Voulez-vous vraiment supprimer ce jalon ?"
+    (confirmed)="confirmDeleteMilestone()"
+    (cancelled)="closeDeleteMilestoneConfirm()" />
+}
+
+@if (!loading && todo) {
+  <div class="detail-page">
+    <a routerLink="/calendar" class="back-link">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Retour au calendrier
+    </a>
+
+    <!-- Header card -->
+    <div class="card-padded mb-6">
+      <div class="detail-header">
+        <h1 class="detail-title">{{ todo.title }}</h1>
+        <span [class]="todo.status | statusBadge">{{ todo.status | statusLabel }}</span>
+      </div>
+
+      @if (todo.description) {
+        <p class="detail-description">{{ todo.description }}</p>
+      }
+
+      <div class="detail-meta">
+        @if (todo.dueDate) {
+          <div class="detail-meta-item">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Échéance : {{ todo.dueDate }}
+          </div>
+        }
+        <div class="detail-meta-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Créée le {{ todo.createdAt | date:'dd/MM/yyyy' }}
+        </div>
+      </div>
+
+      <!-- Status change: only for non-recurring todos -->
+      @if (!isRecurring()) {
+        <div class="detail-status-row">
+          <div class="detail-status-header">
+            <p class="detail-status-label">Changer le statut :</p>
+          </div>
+          <div class="detail-status-buttons">
+            @for (s of getAllStatuses(); track s.value) {
+              <button (click)="changeStatus(s.value)" [disabled]="s.value === todo.status"
+                      class="status-chip" [class.current]="s.value === todo.status">
+                {{ s.label }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Occurrences card (recurring todos only) -->
+    @if (isRecurring() && todo.occurrences && todo.occurrences.length > 0) {
+      <div class="card-padded mb-6">
+        <h2 class="section-title mb-4">🔁 Occurrences</h2>
+        <div class="occurrence-list">
+          @for (occ of todo.occurrences; track occ.id) {
+            <div class="occurrence-item" [class.occurrence-item--selected]="isSelectedOccurrence(occ)">
+              <div class="occurrence-item__header">
+                <span class="occurrence-item__icon">{{ getOccurrenceStatusIcon(occ) }}</span>
+                <span class="occurrence-item__date">{{ occ.occurrenceDate | date:'EEE dd MMM yyyy' }}</span>
+                <span [class]="getOccurrenceStatus(occ) | statusBadge" style="font-size:0.7rem;padding:2px 8px">
+                  {{ getOccurrenceStatus(occ) | statusLabel }}
+                </span>
+                @if (isSelectedOccurrence(occ)) {
+                  <span class="occurrence-item__selected-tag">📍 Sélectionnée</span>
+                }
+              </div>
+              <div class="detail-status-buttons" style="margin-top:8px;flex-wrap:wrap;gap:6px">
+                @for (s of getAllStatuses(); track s.value) {
+                  <button (click)="changeOccurrenceStatus(occ, s.value)"
+                          [disabled]="s.value === getOccurrenceStatus(occ)"
+                          class="status-chip" [class.current]="s.value === getOccurrenceStatus(occ)"
+                          style="font-size:0.75rem;padding:4px 10px">
+                    {{ s.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Progress card -->
+    <div class="card-padded mb-6">
+      <div class="progress-section">
+        <h2 class="section-title">Progression</h2>
+        <span class="progress-percentage">{{ todo.progressPercentage }}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar__fill" [class]="todo.progressPercentage | progressColor"
+             [style.width.%]="todo.progressPercentage"></div>
+      </div>
+      <p class="progress-sub">
+        @if (todo.milestones && todo.milestones.length > 0) {
+          {{ todo.milestones.length }} jalon{{ todo.milestones.length > 1 ? 's' : '' }} —
+          {{ getCompletedCount() }} complété{{ getCompletedCount() > 1 ? 's' : '' }}
+        } @else {
+          Aucun jalon défini
+        }
+      </p>
+    </div>
+
+    <!-- Milestones card -->
+    <div class="card-padded">
+      <h2 class="section-title mb-4">Jalons</h2>
+
+      <div class="milestone-form">
+        <input [(ngModel)]="newMilestoneTitle" (keydown.enter)="addMilestone()"
+               type="text" placeholder="Ajouter un jalon..." class="form-input" style="flex:1;margin-top:0">
+        <button (click)="addMilestone()" [disabled]="!newMilestoneTitle.trim() || addingMilestone"
+                class="btn-primary">
+          @if (addingMilestone) { <app-spinner size="sm" /> } @else { Ajouter }
+        </button>
+      </div>
+
+      @if (todo.milestones && todo.milestones.length > 0) {
+        <div class="milestone-list">
+          @for (milestone of todo.milestones; track milestone.id) {
+            <div class="milestone-item">
+              <button (click)="toggleMilestone(milestone)"
+                      class="milestone-checkbox" [class.checked]="milestone.completed">
+                @if (milestone.completed) {
+                  <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                  </svg>
+                }
+              </button>
+              <span class="milestone-title" [class.done]="milestone.completed">{{ milestone.title }}</span>
+              <button (click)="deleteMilestone(milestone.id)" class="milestone-item__delete">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state" style="padding:32px 0">
+          <div class="empty-state__icon" style="width:48px;height:48px;margin-bottom:12px">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <p class="empty-state__title">Aucun jalon pour cette tâche.</p>
+          <p class="empty-state__subtitle">Ajoutez des jalons pour suivre votre progression.</p>
+        </div>
+      }
+    </div>
+  </div>
+}

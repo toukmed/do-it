@@ -1,0 +1,369 @@
+<div class="learning-hub">
+  <!-- Header -->
+  <div class="learning-hub__header">
+    <div>
+      <h1 class="learning-hub__title">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        Apprentissage
+      </h1>
+      <p class="learning-hub__subtitle">Votre moteur d'apprentissage intelligent</p>
+    </div>
+  </div>
+
+  <!-- Generation feedback toast -->
+  @if (generationMessage()) {
+    <div class="generation-toast" [class.generation-toast--error]="generationMessage()!.startsWith('❌') || generationMessage()!.startsWith('⚠️')">
+      <span>{{ generationMessage() }}</span>
+    </div>
+  }
+
+  <!-- Tabs -->
+  <div class="learning-hub__tabs">
+    <button class="learning-hub__tab" [class.active]="activeTab() === 'topics'" (click)="switchTab('topics')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+      </svg>
+      Mes sujets
+    </button>
+    <button class="learning-hub__tab" [class.active]="activeTab() === 'digests'" (click)="switchTab('digests')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      Digest du jour
+    </button>
+  </div>
+
+  <!-- Topics Tab -->
+  @if (activeTab() === 'topics') {
+    <div class="learning-hub__content">
+      <div class="learning-hub__actions">
+        <button class="btn-primary" (click)="openNewTopicForm()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Nouveau sujet
+        </button>
+      </div>
+
+      <!-- Topic Form Modal -->
+      @if (showTopicForm()) {
+        <div class="modal-backdrop" (click)="cancelTopicForm()">
+          <div class="modal-content" (click)="$event.stopPropagation()">
+            <h2 class="modal-title">{{ editingTopic() ? 'Modifier le sujet' : 'Nouveau sujet' }}</h2>
+
+            <div class="form-group">
+              <label class="form-label">Nom du sujet *</label>
+              <input class="form-input"
+                     [ngModel]="topicForm().name"
+                     (ngModelChange)="updateTopicFormField('name', $event)"
+                     placeholder="Ex : Machine Learning, Design Patterns..."
+                     maxlength="255" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea"
+                        [ngModel]="topicForm().description"
+                        (ngModelChange)="updateTopicFormField('description', $event)"
+                        placeholder="Décrivez ce que vous souhaitez apprendre..."
+                        rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Objectif quotidien (minutes)</label>
+              <div class="form-label-row">
+                <span class="form-hint">{{ topicForm().dailyStudyGoalMinutes }} min/jour</span>
+              </div>
+              <input type="range" class="form-range"
+                     [ngModel]="topicForm().dailyStudyGoalMinutes"
+                     (ngModelChange)="updateTopicFormField('dailyStudyGoalMinutes', $event)"
+                     min="5" max="120" step="5" />
+              <div class="form-range-labels">
+                <span>5 min</span>
+                <span>120 min</span>
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button class="btn-secondary" (click)="cancelTopicForm()">Annuler</button>
+              <button class="btn-primary" (click)="saveTopic()" [disabled]="!topicForm().name.trim()">
+                {{ editingTopic() ? 'Mettre à jour' : 'Créer' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Loading -->
+      @if (loading()) {
+        <div class="learning-hub__loading">
+          <div class="spinner"></div>
+          <p>Chargement des sujets...</p>
+        </div>
+      }
+
+      <!-- Empty state -->
+      @if (!loading() && topics().length === 0) {
+        <div class="learning-hub__empty">
+          <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:0.3">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <h3>Aucun sujet d'apprentissage</h3>
+          <p>Créez votre premier sujet pour commencer à apprendre !</p>
+        </div>
+      }
+
+      <!-- Topics list -->
+      @for (topic of topics(); track topic.id) {
+        <div class="topic-card card" [class.topic-card--inactive]="!topic.active">
+          <div class="topic-card__header" (click)="toggleExpand(topic.id)">
+            <div class="topic-card__info">
+              <div class="topic-card__name-row">
+                <h3 class="topic-card__name">{{ topic.name }}</h3>
+                @if (!topic.active) {
+                  <span class="badge badge--neutral">Inactif</span>
+                }
+              </div>
+              @if (topic.description) {
+                <p class="topic-card__desc">{{ topic.description }}</p>
+              }
+              <div class="topic-card__meta">
+                <span class="topic-card__meta-item">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  {{ topic.dailyStudyGoalMinutes }} min/jour
+                </span>
+                <span class="topic-card__meta-item">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                  </svg>
+                  {{ topic.sources.length }} source{{ topic.sources.length !== 1 ? 's' : '' }}
+                </span>
+              </div>
+            </div>
+            <div class="topic-card__actions">
+              <button class="btn-ghost btn--sm btn--icon" (click)="$event.stopPropagation(); openEditTopicForm(topic)" title="Modifier">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+              </button>
+              <button class="btn-ghost btn--sm btn--icon" (click)="$event.stopPropagation(); generateDigest(topic.id)"
+                      [disabled]="generatingDigest() === topic.id || topic.sources.length === 0" title="Générer le digest">
+                @if (generatingDigest() === topic.id) {
+                  <div class="spinner spinner--sm"></div>
+                } @else {
+                  <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                }
+              </button>
+              <button class="btn-danger btn--sm btn--icon" (click)="$event.stopPropagation(); deleteTopic(topic.id)" title="Supprimer">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expanded: Sources -->
+          @if (expandedTopicId() === topic.id) {
+            <div class="topic-card__sources">
+              <div class="topic-card__sources-header">
+                <h4>Sources</h4>
+                <button class="btn-primary btn--sm" (click)="openSourceForm(topic.id)">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                  </svg>
+                  Ajouter
+                </button>
+              </div>
+
+              <!-- Source form inline -->
+              @if (showSourceForm() === topic.id) {
+                <div class="source-form">
+                  <div class="source-form__type">
+                    <button class="source-form__type-btn" [class.active]="sourceType() === 'URL'" (click)="sourceType.set('URL')">URL</button>
+                    <button class="source-form__type-btn" [class.active]="sourceType() === 'SEARCH_QUERY'" (click)="sourceType.set('SEARCH_QUERY')">Recherche</button>
+                  </div>
+                  <div class="source-form__input-row">
+                    <input class="form-input" [ngModel]="sourceValue()" (ngModelChange)="sourceValue.set($event)"
+                           [placeholder]="sourceType() === 'URL' ? 'https://example.com/article' : 'Machine learning basics'"
+                           (keyup.enter)="addSource(topic.id)" />
+                    <button class="btn-primary btn--sm" (click)="addSource(topic.id)" [disabled]="!sourceValue().trim()">Ajouter</button>
+                    <button class="btn-ghost btn--sm" (click)="cancelSourceForm()">Annuler</button>
+                  </div>
+                </div>
+              }
+
+              @if (topic.sources.length === 0) {
+                <p class="topic-card__no-sources">Aucune source ajoutée. Ajoutez des URLs ou requêtes de recherche.</p>
+              }
+
+              @for (source of topic.sources; track source.id) {
+                <div class="source-item">
+                  <div class="source-item__icon">
+                    @if (source.sourceType === 'URL') {
+                      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                      </svg>
+                    } @else {
+                      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                      </svg>
+                    }
+                  </div>
+                  <span class="source-item__value">{{ source.value }}</span>
+                  <span class="source-item__type badge badge--sm">{{ source.sourceType === 'URL' ? 'URL' : 'Recherche' }}</span>
+                  <button class="btn-ghost btn--sm btn--icon" (click)="deleteSource(topic.id, source.id)" title="Supprimer">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+              }
+
+              <!-- Generate digest CTA -->
+              @if (topic.sources.length > 0) {
+                <div class="topic-card__generate">
+                  <button class="generate-btn"
+                          (click)="generateDigest(topic.id)"
+                          [disabled]="generatingDigest() === topic.id || generatingAll()">
+                    @if (generatingDigest() === topic.id) {
+                      <div class="spinner spinner--sm"></div>
+                      <span>Génération en cours…</span>
+                    } @else {
+                      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                      </svg>
+                      <span>Générer le digest maintenant</span>
+                    }
+                  </button>
+                  <p class="topic-card__generate-hint">Récupère le contenu des sources et crée un résumé personnalisé</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Digests Tab -->
+  @if (activeTab() === 'digests') {
+    <div class="learning-hub__content">
+      <!-- Actions bar -->
+      <div class="learning-hub__digest-actions">
+        <button class="generate-btn generate-btn--all"
+                (click)="generateAllDigests()"
+                [disabled]="generatingAll() || !hasEligibleTopics()">
+          @if (generatingAll()) {
+            <div class="spinner spinner--sm"></div>
+            <span>Génération en cours…</span>
+          } @else {
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span>Générer tous les digests</span>
+          }
+        </button>
+        @if (!hasEligibleTopics()) {
+          <span class="form-hint">Ajoutez des sujets actifs avec des sources pour générer des digests.</span>
+        }
+      </div>
+
+      @if (digestLoading()) {
+        <div class="learning-hub__loading">
+          <div class="spinner"></div>
+          <p>Chargement des digests...</p>
+        </div>
+      }
+
+      @if (!digestLoading() && todayDigests().length === 0) {
+        <div class="learning-hub__empty">
+          <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity:0.3">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <h3>Aucun digest pour aujourd'hui</h3>
+          <p>Les digests sont générés automatiquement chaque matin. Vous pouvez aussi les déclencher manuellement ci-dessus.</p>
+          @if (hasEligibleTopics()) {
+            <button class="generate-btn" (click)="generateAllDigests()" [disabled]="generatingAll()" style="margin-top: var(--space-3)">
+              @if (generatingAll()) {
+                <div class="spinner spinner--sm"></div>
+                <span>Génération en cours…</span>
+              } @else {
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <span>Générer maintenant</span>
+              }
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Digest list / detail -->
+      @if (!selectedDigest()) {
+        @for (digest of todayDigests(); track digest.id) {
+          <div class="digest-card card" (click)="openDigest(digest)">
+            <div class="digest-card__header">
+              <h3 class="digest-card__topic">{{ digest.topicName }}</h3>
+              <span class="digest-card__date">{{ digest.digestDate }}</span>
+            </div>
+            <p class="digest-card__preview">{{ digest.content | slice:0:200 }}...</p>
+            <div class="digest-card__footer">
+              @if (digest.reflection) {
+                <span class="badge badge--success badge--sm">Réflexion ✓</span>
+              } @else {
+                <span class="badge badge--neutral badge--sm">En attente de réflexion</span>
+              }
+            </div>
+          </div>
+        }
+      }
+
+      <!-- Digest detail view -->
+      @if (selectedDigest(); as digest) {
+        <div class="digest-detail">
+          <button class="btn-ghost btn--sm" (click)="closeDigest()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Retour aux digests
+          </button>
+
+          <div class="digest-detail__card card-padded">
+            <div class="digest-detail__header">
+              <h2>{{ digest.topicName }}</h2>
+              <span class="digest-detail__date">{{ digest.digestDate }}</span>
+            </div>
+
+            <div class="digest-detail__content" [innerHTML]="formatMarkdown(digest.content)"></div>
+          </div>
+
+          <div class="digest-detail__reflection card-padded">
+            <h3>💭 Ma réflexion</h3>
+            <textarea class="form-textarea" rows="5"
+                      [ngModel]="reflectionText()"
+                      (ngModelChange)="reflectionText.set($event)"
+                      placeholder="Notez vos réflexions, les points clés retenus, vos questions..."></textarea>
+            <div class="digest-detail__reflection-actions">
+              <button class="btn-primary" (click)="saveReflection()" [disabled]="savingReflection()">
+                @if (savingReflection()) {
+                  <div class="spinner spinner--sm"></div>
+                }
+                Sauvegarder
+              </button>
+              @if (digest.reflection) {
+                <span class="form-hint">Dernière sauvegarde : {{ digest.updatedAt | date:'short' }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+

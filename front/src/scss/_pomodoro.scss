@@ -1,0 +1,256 @@
+// ─── Pomodoro ─────────────────────────────────────────────────────────────────
+@use 'mixins' as m;
+
+// Phase colour tokens (applied via [ngClass])
+.phase-work       { color: var(--color-work); }
+.phase-work-ring  { stroke: var(--color-work-ring); }
+.phase-work-track { stroke: rgba(139,92,246,.2); }
+.phase-work-bg    { background: var(--color-work-light); }
+.phase-work-dot   { background: var(--color-work); }
+.phase-work-btn   {
+  background: var(--color-work);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.phase-work-widget {
+  background: var(--color-work-light);
+  border-color: rgba(139,92,246,.3);
+}
+
+.phase-short-break       { color: var(--color-short-break); }
+.phase-short-break-ring  { stroke: var(--color-short-break); }
+.phase-short-break-track { stroke: rgba(16,185,129,.2); }
+.phase-short-break-bg    { background: var(--color-short-break-light); }
+.phase-short-break-dot   { background: var(--color-short-break); }
+.phase-short-break-btn   {
+  background: var(--color-short-break);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.phase-short-break-widget {
+  background: var(--color-short-break-light);
+  border-color: rgba(16,185,129,.3);
+}
+
+.phase-long-break       { color: var(--color-long-break); }
+.phase-long-break-ring  { stroke: var(--color-long-break); }
+.phase-long-break-track { stroke: rgba(245,158,11,.2); }
+.phase-long-break-bg    { background: var(--color-long-break-light); }
+.phase-long-break-dot   { background: var(--color-long-break); }
+.phase-long-break-btn   {
+  background: var(--color-long-break);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.phase-long-break-widget {
+  background: var(--color-long-break-light);
+  border-color: rgba(245,158,11,.3);
+}
+
+// ── Phase selector tabs ────────────────────────────────────────────────────
+.phase-tabs {
+  @include m.flex-center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  padding: 6px;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-xl);
+}
+
+.phase-tab {
+  padding: 7px 16px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  @include m.transition(all);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+
+  &:hover { color: var(--color-text-primary); background: var(--color-surface-hover); }
+  &.active { color: #fff; box-shadow: var(--shadow-sm); }
+}
+
+// ── Circular timer ─────────────────────────────────────────────────────────
+.timer-ring-container {
+  @include m.flex-center;
+  margin-bottom: var(--space-8);
+}
+
+.timer-display {
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.timer-phase-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+
+// ── Controls row ───────────────────────────────────────────────────────────
+.timer-controls {
+  @include m.flex-center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.timer-btn-main {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-xl);
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  @include m.flex-center;
+  box-shadow: var(--shadow-lg);
+  @include m.transition(all);
+  border: none;
+  cursor: pointer;
+
+  &:hover  { box-shadow: var(--shadow-xl); transform: translateY(-2px) scale(1.03); }
+  &:active { transform: scale(.96); box-shadow: var(--shadow-sm); }
+}
+
+.timer-btn-secondary {
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  @include m.transition(all);
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  &:hover { color: var(--color-text-primary); background: var(--color-surface-alt); }
+}
+
+// ── Session dots ────────────────────────────────────────────────────────────
+.session-dots {
+  @include m.flex-center;
+  gap: var(--space-3);
+
+  &__label {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  &__track {
+    @include m.flex-start;
+    gap: 6px;
+  }
+
+  &__total {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+}
+
+.session-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  @include m.transition(all);
+  background: var(--color-border-strong);
+
+  &.filled {
+    background: var(--color-primary);
+    transform: scale(1.1);
+  }
+}
+
+// ── Linked task card internals ─────────────────────────────────────────────
+.linked-task {
+  @include m.flex-start;
+  gap: var(--space-3);
+  padding: 12px;
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-xl);
+
+  &__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: rgba(124,58,237,.15);
+    @include m.flex-center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-primary-text);
+    flex: 1;
+    @include m.truncate;
+  }
+}
+
+// ── Add task dashed button ─────────────────────────────────────────────────
+.add-task-btn {
+  width: 100%;
+  @include m.flex-center;
+  gap: var(--space-2);
+  padding: 16px;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  @include m.transition(all);
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+
+  &:hover {
+    border-color: var(--color-primary-border);
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+  }
+}
+
+// ── Task selector list ─────────────────────────────────────────────────────
+.todo-selector {
+  max-height: 192px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-selector-item {
+  @include m.flex-start;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  @include m.transition(all);
+  cursor: pointer;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+
+  &:hover { background: var(--color-surface-alt); border-color: var(--color-primary-border); }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+
+    &--todo        { background: var(--color-text-muted); }
+    &--in-progress { background: var(--color-info); }
+    &--paused      { background: var(--color-warning); }
+  }
+
+  &__title {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    @include m.truncate;
+  }
+}
+

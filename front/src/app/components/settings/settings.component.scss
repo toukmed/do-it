@@ -1,0 +1,55 @@
+// ─── Settings Component ──────────────────────────────────────────────────────
+.settings-page {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.settings-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.settings-card-header-text {
+  h2 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 2px 0;
+  }
+
+  p {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.range-value {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+
+  &--work          { color: var(--color-primary); }
+  &--short-break   { color: var(--color-short-break); }
+  &--long-break    { color: var(--color-long-break); }
+}
+

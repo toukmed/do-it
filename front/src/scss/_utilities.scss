@@ -1,0 +1,115 @@
+// ─── Utilities ──────────────────────────────────────────────────────────────
+// Minimal utility classes — keep this thin; prefer component classes
+
+@use 'mixins' as m;
+
+// Display
+.flex           { display: flex; }
+.flex-col       { display: flex; flex-direction: column; }
+.inline-flex    { display: inline-flex; }
+.flex-center    { @include m.flex-center; }
+.flex-between   { @include m.flex-between; }
+.flex-start     { @include m.flex-start; }
+.flex-1         { flex: 1; }
+.flex-shrink-0  { flex-shrink: 0; }
+.flex-wrap      { flex-wrap: wrap; }
+
+// Gap
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+
+// Spacing
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+
+// Text
+.text-center    { text-align: center; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Width / misc
+.w-full       { width: 100%; }
+.min-w-0      { min-width: 0; }
+.overflow-hidden { overflow: hidden; }
+.pointer-none    { pointer-events: none; }
+
+// Progress bar
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease-out;
+  }
+
+  &--sm { height: 6px; }
+  &--xs { height: 4px; }
+}
+
+.progress-bar__fill--primary  { background: var(--color-primary); }
+.progress-bar__fill--info     { background: var(--color-info); }
+.progress-bar__fill--success  { background: var(--color-success); }
+.progress-bar__fill--warning  { background: var(--color-warning); }
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-6);
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-alt);
+    @include m.flex-center;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  &__title {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-1) 0;
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+}
+
+// Divider
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-4) 0;
+}
+

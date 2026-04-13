@@ -1,0 +1,175 @@
+// ─── Design Tokens ──────────────────────────────────────────────────────────
+// All tokens are defined as CSS custom properties so they update automatically
+// when the `.dark` class is toggled on <html> by ThemeService.
+
+:root {
+  // Brand / Primary (violet-based)
+  --color-primary:        #7c3aed; // violet-600
+  --color-primary-hover:  #6d28d9; // violet-700
+  --color-primary-light:  #ede9fe; // violet-100
+  --color-primary-text:   #5b21b6; // violet-800
+  --color-primary-border: #c4b5fd; // violet-300
+  --color-primary-muted:  rgba(124, 58, 237, 0.15);
+
+  // Surface / Background
+  --color-bg:             #f8fafc; // slate-50
+  --color-surface:        #ffffff;
+  --color-surface-alt:    #f1f5f9; // slate-100
+  --color-surface-hover:  #f8fafc; // slate-50
+
+  // Sidebar (always dark for professional look)
+  --color-sidebar-bg:     #0f172a; // slate-900
+  --color-sidebar-border: #1e293b; // slate-800
+  --color-sidebar-text:   #94a3b8; // slate-400
+  --color-sidebar-text-hover: #e2e8f0; // slate-200
+  --color-sidebar-active-bg: rgba(124, 58, 237, 0.18);
+  --color-sidebar-active-text: #a78bfa; // violet-400
+
+  // Border
+  --color-border:         #e2e8f0; // slate-200
+  --color-border-strong:  #cbd5e1; // slate-300
+
+  // Text
+  --color-text-primary:   #0f172a; // slate-900
+  --color-text-secondary: #475569; // slate-600
+  --color-text-muted:     #94a3b8; // slate-400
+  --color-text-inverse:   #ffffff;
+
+  // Status – semantic colors
+  --color-success:        #10b981; // emerald-500
+  --color-success-light:  #d1fae5; // emerald-100
+  --color-success-text:   #065f46; // emerald-800
+
+  --color-info:           #0ea5e9; // sky-500
+  --color-info-light:     #e0f2fe; // sky-100
+  --color-info-text:      #0c4a6e; // sky-900
+
+  --color-warning:        #f59e0b; // amber-500
+  --color-warning-light:  #fef3c7; // amber-100
+  --color-warning-text:   #78350f; // amber-900
+
+  --color-danger:         #ef4444; // red-500
+  --color-danger-light:   #fee2e2; // red-100
+  --color-danger-text:    #7f1d1d; // red-900
+
+  --color-neutral:        #94a3b8; // slate-400
+  --color-neutral-light:  #f1f5f9; // slate-100
+  --color-neutral-text:   #1e293b; // slate-800
+
+  // Criticality
+  --color-crit-low:        #d1fae5; // emerald-100
+  --color-crit-low-text:   #065f46;
+  --color-crit-medium:     #fef3c7; // amber-100
+  --color-crit-medium-text:#78350f;
+  --color-crit-high:       #ffedd5; // orange-100
+  --color-crit-high-text:  #7c2d12;
+  --color-crit-critical:   #fee2e2; // red-100
+  --color-crit-critical-text: #7f1d1d;
+
+  // Pomodoro phases
+  --color-work:           #7c3aed; // violet-600
+  --color-work-light:     #ede9fe;
+  --color-work-ring:      #8b5cf6; // violet-500
+  --color-short-break:    #10b981; // emerald-600
+  --color-short-break-light: #d1fae5;
+  --color-long-break:     #f59e0b; // amber-500
+  --color-long-break-light: #fef3c7;
+
+  // Shadows
+  --shadow-xs:  0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-sm:  0 1px 3px 0 rgba(0,0,0,.08), 0 1px 2px -1px rgba(0,0,0,.06);
+  --shadow-md:  0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.06);
+  --shadow-lg:  0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -4px rgba(0,0,0,.05);
+  --shadow-xl:  0 20px 25px -5px rgba(0,0,0,.08), 0 8px 10px -6px rgba(0,0,0,.05);
+
+  // Radius
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-full: 9999px;
+
+  // Transitions
+  --transition-fast:    150ms ease;
+  --transition-base:    200ms ease;
+  --transition-slow:    300ms ease;
+
+  // Spacing (used in components)
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  // Typography
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs:   11px;
+  --font-size-sm:   13px;
+  --font-size-base: 14px;
+  --font-size-md:   15px;
+  --font-size-lg:   18px;
+  --font-size-xl:   20px;
+  --font-size-2xl:  24px;
+  --font-size-3xl:  30px;
+
+  // Sidebar width
+  --sidebar-width: 256px;
+  --topbar-height: 64px;
+}
+
+// Dark mode overrides
+.dark {
+  --color-bg:             #020617; // slate-950
+  --color-surface:        #0f172a; // slate-900
+  --color-surface-alt:    #1e293b; // slate-800
+  --color-surface-hover:  #1e293b;
+
+  --color-border:         #1e293b; // slate-800
+  --color-border-strong:  #334155; // slate-700
+
+  --color-text-primary:   #f1f5f9; // slate-100
+  --color-text-secondary: #94a3b8; // slate-400
+  --color-text-muted:     #64748b; // slate-500
+
+  --color-primary-light:  rgba(124, 58, 237, 0.18);
+  --color-primary-text:   #a78bfa; // violet-400
+  --color-primary-border: #5b21b6; // violet-800
+  --color-primary-muted:  rgba(124, 58, 237, 0.15);
+
+  --color-success-light:  rgba(16,185,129,.15);
+  --color-success-text:   #6ee7b7;
+  --color-info-light:     rgba(14,165,233,.15);
+  --color-info-text:      #7dd3fc;
+  --color-warning-light:  rgba(245,158,11,.15);
+  --color-warning-text:   #fcd34d;
+  --color-danger-light:   rgba(239,68,68,.15);
+  --color-danger-text:    #fca5a5;
+  --color-neutral-light:  #1e293b;
+  --color-neutral-text:   #cbd5e1;
+
+  --color-crit-low:        rgba(16,185,129,.15);
+  --color-crit-low-text:   #6ee7b7;
+  --color-crit-medium:     rgba(245,158,11,.15);
+  --color-crit-medium-text:#fcd34d;
+  --color-crit-high:       rgba(249,115,22,.15);
+  --color-crit-high-text:  #fdba74;
+  --color-crit-critical:   rgba(239,68,68,.15);
+  --color-crit-critical-text: #fca5a5;
+
+  --color-work-light:         rgba(124,58,237,.18);
+  --color-short-break-light:  rgba(16,185,129,.18);
+  --color-long-break-light:   rgba(245,158,11,.18);
+
+  --shadow-xs:  0 1px 2px 0 rgba(0,0,0,.3);
+  --shadow-sm:  0 1px 3px 0 rgba(0,0,0,.35), 0 1px 2px -1px rgba(0,0,0,.25);
+  --shadow-md:  0 4px 6px -1px rgba(0,0,0,.35), 0 2px 4px -2px rgba(0,0,0,.25);
+  --shadow-lg:  0 10px 15px -3px rgba(0,0,0,.4), 0 4px 6px -4px rgba(0,0,0,.3);
+  --shadow-xl:  0 20px 25px -5px rgba(0,0,0,.4), 0 8px 10px -6px rgba(0,0,0,.3);
+}
+

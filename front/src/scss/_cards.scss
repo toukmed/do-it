@@ -1,0 +1,67 @@
+// ─── Cards ──────────────────────────────────────────────────────────────────
+// Replaces: "bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800" (×10+)
+@use 'mixins' as m;
+
+.card {
+  @include m.card-base;
+}
+
+.card-body {
+  padding: var(--space-6);
+}
+
+.card-section {
+  padding: var(--space-6);
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+// Larger radius variant
+.card--xl {
+  border-radius: var(--radius-2xl);
+}
+
+// Padded shorthand (card + padding in one class)
+.card-padded {
+  @include m.card-base;
+  padding: var(--space-6);
+
+  &--sm {
+    padding: var(--space-4);
+  }
+}
+
+// Info/hint card (primary tinted background)
+.card-info {
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  @include m.flex-start;
+  gap: var(--space-3);
+  align-items: flex-start;
+
+  &__icon {
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-primary-text);
+    margin: 0 0 4px 0;
+  }
+
+  &__text {
+    font-size: var(--font-size-xs);
+    color: var(--color-primary-text);
+    opacity: 0.85;
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+

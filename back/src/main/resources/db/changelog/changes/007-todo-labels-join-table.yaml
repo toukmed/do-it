@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-create-todo-labels-join-table
+      author: do-it
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: todo_labels
+      changes:
+        - createTable:
+            tableName: todo_labels
+            columns:
+              - column:
+                  name: todo_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: label_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: todo_labels
+            columnNames: todo_id,label_id
+            constraintName: pk_todo_labels
+        - addForeignKeyConstraint:
+            baseTableName: todo_labels
+            baseColumnNames: todo_id
+            referencedTableName: todos
+            referencedColumnNames: id
+            constraintName: fk_todo_labels_todo_id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: todo_labels
+            baseColumnNames: label_id
+            referencedTableName: labels
+            referencedColumnNames: id
+            constraintName: fk_todo_labels_label_id
+            onDelete: CASCADE
+

@@ -1,0 +1,21 @@
+// ─── Do-It Design System ────────────────────────────────────────────────────
+// All @use rules must come first (SCSS requirement)
+
+@use 'scss/variables';
+@use 'scss/mixins' as m;
+@use 'scss/reset';
+@use 'scss/typography';
+@use 'scss/buttons';
+@use 'scss/forms';
+@use 'scss/cards';
+@use 'scss/badges';
+@use 'scss/modals';
+@use 'scss/layout';
+@use 'scss/animations';
+@use 'scss/utilities';
+@use 'scss/pomodoro';
+@use 'scss/calendar';
+
+// Google Fonts — Inter (CSS @import must come after all @use)
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+

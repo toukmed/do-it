@@ -1,0 +1,76 @@
+@if (loading) {
+  <app-spinner [centered]="true" />
+} @else {
+  <div class="settings-page">
+    <div class="mb-8">
+      <h1 class="page-title">Réglages</h1>
+      <p class="page-subtitle">Personnalisez vos durées Pomodoro</p>
+    </div>
+
+    <div class="card-padded mb-6">
+      <div class="settings-card-header">
+        <div class="settings-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="settings-card-header-text">
+          <h2>Durées du timer</h2>
+          <p>Ajustez les durées selon votre rythme</p>
+        </div>
+      </div>
+
+      <div class="settings-form">
+        <div>
+          <div class="form-label-row">
+            <span class="form-label">Durée de travail</span>
+            <span class="range-value range-value--work">{{ pomodoroDuration }} min</span>
+          </div>
+          <input type="range" [(ngModel)]="pomodoroDuration" min="1" max="120" step="1" class="form-range">
+          <div class="form-range-labels"><span>1 min</span><span>120 min</span></div>
+        </div>
+
+        <div>
+          <div class="form-label-row">
+            <span class="form-label">Pause courte</span>
+            <span class="range-value range-value--short-break">{{ shortBreakDuration }} min</span>
+          </div>
+          <input type="range" [(ngModel)]="shortBreakDuration" min="1" max="60" step="1" class="form-range range--success">
+          <div class="form-range-labels"><span>1 min</span><span>60 min</span></div>
+        </div>
+
+        <div>
+          <div class="form-label-row">
+            <span class="form-label">Pause longue</span>
+            <span class="range-value range-value--long-break">{{ longBreakDuration }} min</span>
+          </div>
+          <input type="range" [(ngModel)]="longBreakDuration" min="1" max="60" step="1" class="form-range range--warning">
+          <div class="form-range-labels"><span>1 min</span><span>60 min</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info card -->
+    <div class="card-info mb-6">
+      <svg class="card-info__icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <div>
+        <p class="card-info__title">Comment ça marche ?</p>
+        <p class="card-info__text">
+          La technique Pomodoro alterne des sessions de travail concentré avec des pauses courtes.
+          Après 4 sessions de travail, une pause longue est proposée automatiquement.
+        </p>
+      </div>
+    </div>
+
+    <button (click)="save()" [disabled]="saving" class="btn-primary btn--block" style="padding:14px">
+      @if (saving) {
+        <app-spinner size="sm" /> Sauvegarde...
+      } @else {
+        Sauvegarder les paramètres
+      }
+    </button>
+  </div>
+}
+

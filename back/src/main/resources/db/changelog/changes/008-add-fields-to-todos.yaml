@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-add-fields-to-todos
+      author: do-it
+      changes:
+        - addColumn:
+            tableName: todos
+            columns:
+              - column:
+                  name: criticality
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                  defaultValue: MEDIUM
+              - column:
+                  name: start_time
+                  type: TIMESTAMP
+              - column:
+                  name: estimated_duration
+                  type: INTEGER
+              - column:
+                  name: recurrence_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                  defaultValue: NONE
+              - column:
+                  name: recurrence_end_date
+                  type: DATE
+

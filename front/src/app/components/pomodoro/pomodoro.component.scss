@@ -1,0 +1,20 @@
+// ─── Pomodoro Component ─────────────────────────────────────────────────────
+.pomodoro-page {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.timer-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+  padding: 32px;
+  margin-bottom: var(--space-6);
+  transition: background var(--transition-base);
+
+  &.phase-work-bg       { background: var(--color-work-light); }
+  &.phase-short-break-bg { background: var(--color-short-break-light); }
+  &.phase-long-break-bg  { background: var(--color-long-break-light); }
+}
+

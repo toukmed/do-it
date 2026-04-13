@@ -1,0 +1,64 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-create-todo-occurrences-table
+      author: do-it
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: todo_occurrences
+      changes:
+        - createTable:
+            tableName: todo_occurrences
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: todo_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: occurrence_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_completed
+                  type: BOOLEAN
+              - column:
+                  name: final_status
+                  type: VARCHAR(50)
+              - column:
+                  name: completed_at
+                  type: TIMESTAMP
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: todo_occurrences
+            baseColumnNames: todo_id
+            referencedTableName: todos
+            referencedColumnNames: id
+            constraintName: fk_todo_occurrences_todo_id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_todo_occurrences_date
+            tableName: todo_occurrences
+            columns:
+              - column:
+                  name: occurrence_date
+        - createIndex:
+            indexName: idx_todo_occurrences_todo_id
+            tableName: todo_occurrences
+            columns:
+              - column:
+                  name: todo_id
+

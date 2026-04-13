@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-add-pomodoro-settings-to-users
+      author: do-it
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: pomodoro_duration
+                  type: INT
+                  defaultValueNumeric: 25
+                  constraints:
+                    nullable: false
+              - column:
+                  name: short_break_duration
+                  type: INT
+                  defaultValueNumeric: 5
+                  constraints:
+                    nullable: false
+              - column:
+                  name: long_break_duration
+                  type: INT
+                  defaultValueNumeric: 15
+                  constraints:
+                    nullable: false
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: users
+                columnName: long_break_duration
+

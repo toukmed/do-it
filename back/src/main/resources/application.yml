@@ -1,0 +1,60 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: do-it-api
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/creatif-pro?currentSchema=do_it_db
+    username: ${DB_USERNAME:creatif-pro}
+    password: ${DB_PASSWORD:admin}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    show-sql: false
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: do_it_db
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+  cookie-name: jwt-token
+  cookie-secure: ${COOKIE_SECURE:false}
+
+logging:
+  level:
+    root: INFO
+    com.toukrichte.doitapi: DEBUG
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/do-it-api.log
+
+# ── Smart Learning Engine (OpenAI-compatible: GitHub Models, OpenAI, etc.) ─────
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  model: ${OPENAI_MODEL:gpt-4o-mini}
+  base-url: ${OPENAI_BASE_URL:https://models.inference.ai.azure.com}
+
+google:
+  search:
+    api-key: ${GOOGLE_SEARCH_API_KEY:}
+    cx: ${GOOGLE_SEARCH_CX:}

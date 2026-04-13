@@ -1,0 +1,77 @@
+// ─── Badges ─────────────────────────────────────────────────────────────────
+// Replaces inline Tailwind classes returned by StatusBadgePipe, CriticityColorPipe
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+// ── Status badges ──────────────────────────────────────────────────────────
+.badge--todo {
+  @extend .badge;
+  background: var(--color-neutral-light);
+  color: var(--color-neutral-text);
+}
+
+.badge--in-progress {
+  @extend .badge;
+  background: var(--color-info-light);
+  color: var(--color-info-text);
+}
+
+.badge--paused {
+  @extend .badge;
+  background: var(--color-warning-light);
+  color: var(--color-warning-text);
+}
+
+.badge--done {
+  @extend .badge;
+  background: var(--color-success-light);
+  color: var(--color-success-text);
+}
+
+// ── Criticality badges ─────────────────────────────────────────────────────
+.badge--low {
+  @extend .badge;
+  background: var(--color-crit-low);
+  color: var(--color-crit-low-text);
+}
+
+.badge--medium {
+  @extend .badge;
+  background: var(--color-crit-medium);
+  color: var(--color-crit-medium-text);
+}
+
+.badge--high {
+  @extend .badge;
+  background: var(--color-crit-high);
+  color: var(--color-crit-high-text);
+}
+
+.badge--critical {
+  @extend .badge;
+  background: var(--color-crit-critical);
+  color: var(--color-crit-critical-text);
+}
+
+// ── Generic tinted badges ──────────────────────────────────────────────────
+.badge--blue {
+  @extend .badge;
+  background: var(--color-info-light);
+  color: var(--color-info-text);
+}
+
+.badge--purple {
+  @extend .badge;
+  background: var(--color-primary-light);
+  color: var(--color-primary-text);
+}
+

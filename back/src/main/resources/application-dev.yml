@@ -1,0 +1,9 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+jwt:
+  # Fallback local au profil dev; en prod, JWT_SECRET reste obligatoire via application.yml.
+  secret: ${JWT_SECRET:ZGV2LWRvLWl0LWFwaS1qd3Qtc2VjcmV0LWRldi1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZA==}
+

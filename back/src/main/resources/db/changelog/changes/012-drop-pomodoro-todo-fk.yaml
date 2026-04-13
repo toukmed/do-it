@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: drop-pomodoro-todo-fk
+      author: dev
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: pomodoro_sessions
+            columnName: todo_id
+      changes:
+        - sql:
+            sql: >
+              ALTER TABLE pomodoro_sessions DROP CONSTRAINT IF EXISTS fkn23hrw15gj2ldfq0fdao26s26;
+              ALTER TABLE pomodoro_sessions DROP CONSTRAINT IF EXISTS fk_pomodoro_sessions_todo_id;
+        - dropColumn:
+            tableName: pomodoro_sessions
+            columnName: todo_id
+

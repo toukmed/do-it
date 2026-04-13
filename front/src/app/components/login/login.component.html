@@ -1,0 +1,51 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h2 class="auth-title">Connexion</h2>
+      <p class="auth-subtitle">
+        Pas encore de compte ?
+        <a routerLink="/register">Créer un compte</a>
+      </p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="auth-error">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="username" class="form-label">Nom d'utilisateur</label>
+        <input id="username" formControlName="username" type="text"
+               class="form-input" placeholder="Votre nom d'utilisateur">
+        @if (loginForm.get('username')?.touched && loginForm.get('username')?.hasError('required')) {
+          <p class="form-error">Le nom d'utilisateur est requis</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input id="password" formControlName="password" type="password"
+               class="form-input" placeholder="Votre mot de passe">
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')) {
+          <p class="form-error">Le mot de passe est requis</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid || loading"
+              class="btn-primary btn--block auth-submit">
+        @if (loading) {
+          <app-spinner size="md" />
+          Connexion...
+        } @else {
+          Se connecter
+        }
+      </button>
+    </form>
+  </div>
+</div>
+

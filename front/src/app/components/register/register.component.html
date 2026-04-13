@@ -1,0 +1,69 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h2 class="auth-title">Créer un compte</h2>
+      <p class="auth-subtitle">
+        Déjà inscrit ?
+        <a routerLink="/login">Se connecter</a>
+      </p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="auth-error">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="username" class="form-label">Nom d'utilisateur</label>
+        <input id="username" formControlName="username" type="text"
+               class="form-input" placeholder="Choisir un nom d'utilisateur">
+        @if (registerForm.get('username')?.touched && registerForm.get('username')?.hasError('required')) {
+          <p class="form-error">Le nom d'utilisateur est requis</p>
+        }
+        @if (registerForm.get('username')?.touched && registerForm.get('username')?.hasError('minlength')) {
+          <p class="form-error">Minimum 3 caractères</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" formControlName="email" type="email"
+               class="form-input" placeholder="votre@email.com">
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('required')) {
+          <p class="form-error">L'email est requis</p>
+        }
+        @if (registerForm.get('email')?.touched && registerForm.get('email')?.hasError('email')) {
+          <p class="form-error">Email invalide</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input id="password" formControlName="password" type="password"
+               class="form-input" placeholder="Minimum 6 caractères">
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')) {
+          <p class="form-error">Le mot de passe est requis</p>
+        }
+        @if (registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')) {
+          <p class="form-error">Minimum 6 caractères</p>
+        }
+      </div>
+
+      <button type="submit" [disabled]="registerForm.invalid || loading"
+              class="btn-primary btn--block auth-submit">
+        @if (loading) {
+          <app-spinner size="md" />
+          Inscription...
+        } @else {
+          Créer mon compte
+        }
+      </button>
+    </form>
+  </div>
+</div>
+

@@ -1,0 +1,34 @@
+# Frontend
+front/node_modules/
+front/dist/
+front/.angular/
+front/.eslintcache
+front/.stylelintignore
+front/.prettierignore
+
+# Backend
+back/target/
+back/.classpath
+back/.factorypath
+back/.project
+back/.settings
+back/.springBeans
+back/.sts4-cache
+back/bin/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+*.ipr
+*.iws
+
+# Environment
+.env
+.env.local
+*.log
+

@@ -1,0 +1,155 @@
+<div>
+  <div class="page-header">
+    <h2 class="page-title">Tableau Kanban</h2>
+    <button (click)="openCreateForm()" class="btn-primary">
+      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      Nouvelle tâche
+    </button>
+  </div>
+
+  @if (showForm) {
+    <div class="modal-overlay">
+      <div style="width:100%;max-width:560px">
+        <app-todo-form [todo]="editingTodo" (save)="onSave($event)" (cancel)="closeForm()" />
+      </div>
+    </div>
+  }
+
+  @if (showDeleteConfirm) {
+    <app-confirm-dialog
+      title="Supprimer la tâche"
+      message="Cette action est irréversible. Voulez-vous vraiment supprimer cette tâche ?"
+      (confirmed)="confirmDelete()"
+      (cancelled)="closeDeleteConfirm()" />
+  }
+
+  @if (loading) { <app-spinner [centered]="true" /> }
+
+  @if (!loading) {
+    <div class="kanban-grid">
+      @for (column of columns; track column.status; let i = $index) {
+        <div class="kanban-column">
+          <div [class]="column.headerBg">
+            <h3>{{ column.label }}</h3>
+            <span class="kanban-col-count">{{ column.todos.length }}</span>
+          </div>
+
+          <div cdkDropList
+               [id]="'column-' + i"
+               [cdkDropListData]="column.todos"
+               [cdkDropListConnectedTo]="connectedLists"
+               (cdkDropListDropped)="drop($event, column)"
+               class="kanban-drop-zone">
+
+            @for (todo of column.todos; track todo.id) {
+              <div cdkDrag class="kanban-card" [attr.data-status]="todo.status">
+                <div *cdkDragPlaceholder class="cdk-drag-placeholder"></div>
+
+                <div class="kanban-card__header">
+                  <h4 class="kanban-card__title">{{ todo.title }}</h4>
+                  @if (todo.criticality) {
+                    <span [class]="todo.criticality | criticityColor" class="badge-sm">{{ todo.criticality | criticityLabel }}</span>
+                  }
+                </div>
+
+                @if (todo.description) {
+                  <p class="kanban-card__desc">{{ todo.description }}</p>
+                }
+
+                <div class="kanban-card__meta">
+                  @if (todo.startTime) {
+                    <span class="badge badge--blue">⏰ {{ todo.startTime | slice:11:16 }}</span>
+                  }
+                  @if (todo.estimatedDuration) {
+                    <span class="badge badge--blue">⏱ {{ todo.estimatedDuration }} min</span>
+                  }
+                  @if (todo.recurrenceType && todo.recurrenceType !== 'NONE') {
+                    <span class="badge badge--purple">🔁 {{ todo.recurrenceType }}</span>
+                  }
+                </div>
+
+                @if (todo.labels && todo.labels.length > 0) {
+                  <div class="kanban-card__labels">
+                    @for (label of todo.labels; track label.id) {
+                      <span class="label-chip" [style.background-color]="label.color">{{ label.name }}</span>
+                    }
+                  </div>
+                }
+
+                @if (todo.milestones && todo.milestones.length > 0) {
+                  <div style="margin-top:8px">
+                    <div style="font-size:10px;color:var(--color-text-muted);margin-bottom:3px">{{ todo.progressPercentage }}%</div>
+                    <div class="progress-bar progress-bar--xs">
+                      <div class="progress-bar__fill" [class]="todo.progressPercentage | progressColor"
+                           [style.width.%]="todo.progressPercentage"></div>
+                    </div>
+                  </div>
+                }
+
+                @if (todo.dueDate) {
+                  <div class="kanban-card__due">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    {{ todo.dueDate }}
+                  </div>
+                }
+
+                <div class="kanban-card__footer">
+                  <!-- Status dropdown -->
+                  <div class="kanban-status-select" [attr.data-status]="todo.status">
+                    <span class="kanban-status-select__dot"></span>
+                    <select (change)="changeStatus(todo, $any($event.target).value, $event.target ?? undefined)"
+                            (mousedown)="$event.stopPropagation()"
+                            (click)="$event.stopPropagation()">
+                      @for (s of getAllStatuses(); track s.value) {
+                        <option [value]="s.value" [selected]="s.value === todo.status">{{ s.label }}</option>
+                      }
+                    </select>
+                    <svg class="kanban-status-select__chevron" width="10" height="10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </div>
+
+                  <!-- Icon action buttons -->
+                  <div class="kanban-card__actions">
+                    <a [routerLink]="['/todos', todo.id]"
+                       class="card-icon-btn card-icon-btn--view"
+                       title="Voir les détails"
+                       (click)="$event.stopPropagation()">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                      </svg>
+                    </a>
+                    <button class="card-icon-btn card-icon-btn--edit"
+                            title="Éditer"
+                            (click)="openEditForm(todo); $event.stopPropagation()">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                    </button>
+                    <button class="card-icon-btn card-icon-btn--delete"
+                            title="Supprimer"
+                            (click)="deleteTodo(todo.id); $event.stopPropagation()">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+
+            @if (column.todos.length === 0) {
+              <div class="kanban-empty">Déposez une tâche ici</div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+

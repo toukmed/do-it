@@ -1,0 +1,311 @@
+// ─── Layout ─────────────────────────────────────────────────────────────────
+@use 'mixins' as m;
+
+// ── App shell ─────────────────────────────────────────────────────────────
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+
+  @include m.respond-to(lg) {
+    display: flex;
+  }
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────
+.sidebar {
+  position: fixed;
+  inset-y: 0;
+  left: 0;
+  z-index: 50;
+  width: var(--sidebar-width);
+  background: var(--color-sidebar-bg);
+  border-right: 1px solid var(--color-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transform: translateX(-100%);
+  transition: transform var(--transition-slow);
+
+  @include m.respond-to(lg) {
+    position: static;
+    transform: translateX(0) !important;
+  }
+
+  &.is-open {
+    transform: translateX(0);
+  }
+}
+
+.sidebar__logo {
+  @include m.flex-start;
+  gap: var(--space-3);
+  height: var(--topbar-height);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--color-sidebar-border);
+
+  &-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--color-primary);
+    border-radius: var(--radius-md);
+    @include m.flex-center;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  &-text {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: #f1f5f9; // always light text because sidebar is always dark
+    letter-spacing: -0.02em;
+  }
+}
+
+.sidebar__nav {
+  flex: 1;
+  padding: var(--space-4) var(--space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar__nav-section {
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-sidebar-border);
+}
+
+.sidebar__bottom {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+// ── Nav link ──────────────────────────────────────────────────────────────
+.nav-link {
+  @include m.flex-start;
+  gap: var(--space-3);
+  padding: 9px 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-sidebar-text);
+  border-radius: var(--radius-md);
+  @include m.transition(all);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  font-family: inherit;
+
+  svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  &:hover {
+    color: var(--color-sidebar-text-hover);
+    background: rgba(255,255,255,.06);
+
+    svg { opacity: 1; }
+  }
+
+  &.active,
+  &.active-link {
+    color: var(--color-sidebar-active-text);
+    background: var(--color-sidebar-active-bg);
+    font-weight: 600;
+
+    svg { opacity: 1; }
+  }
+
+  &--danger {
+    color: #f87171; // red-400
+    &:hover { background: rgba(239,68,68,.12); color: #fca5a5; }
+  }
+}
+
+// ── User info row ─────────────────────────────────────────────────────────
+.sidebar__user {
+  @include m.flex-start;
+  gap: var(--space-3);
+  padding: 8px 12px;
+}
+
+.sidebar__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-sidebar-active-bg);
+  @include m.flex-center;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-sidebar-active-text);
+  flex-shrink: 0;
+}
+
+.sidebar__username {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: #e2e8f0;
+  @include m.truncate;
+}
+
+// ── Sidebar mobile backdrop ───────────────────────────────────────────────
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 40;
+
+  @include m.respond-to(lg) {
+    display: none;
+  }
+}
+
+// ── Pomodoro mini-widget in sidebar ───────────────────────────────────────
+.sidebar__timer-widget {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-sidebar-border);
+  @include m.transition(all);
+  text-decoration: none;
+  cursor: pointer;
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+  }
+
+  &__label {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--color-sidebar-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__time {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+// ── Main content area ─────────────────────────────────────────────────────
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// ── Top bar (mobile only) ─────────────────────────────────────────────────
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--topbar-height);
+  padding: 0 var(--space-4);
+  @include m.flex-between;
+
+  .dark & {
+    background: rgba(15,23,42,.85);
+  }
+
+  @include m.respond-to(lg) {
+    display: none;
+  }
+}
+
+// ── Page content ──────────────────────────────────────────────────────────
+.page-content {
+  flex: 1;
+  padding: var(--space-4);
+
+  @include m.respond-to(sm) { padding: var(--space-6); }
+  @include m.respond-to(lg) { padding: var(--space-8); }
+}
+
+// ── Page header (title + actions row) ────────────────────────────────────
+.page-header {
+  @include m.flex-between;
+  margin-bottom: var(--space-6);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+
+  &__left { flex: 1; min-width: 0; }
+  &__actions { @include m.flex-start; gap: var(--space-2); flex-shrink: 0; }
+}
+
+// ── Focus mode fullscreen overlay ─────────────────────────────────────────
+.focus-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  transition: all var(--transition-slow);
+
+  &__close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    color: var(--color-text-muted);
+    @include m.transition(all);
+
+    &:hover {
+      color: var(--color-text-primary);
+      background: var(--color-surface-alt);
+    }
+  }
+
+  &__phase-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-4);
+  }
+
+  &__task-label {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-6);
+  }
+
+  &__time {
+    font-size: clamp(64px, 15vw, 120px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--space-8);
+  }
+
+  &__controls {
+    @include m.flex-center;
+    gap: var(--space-4);
+  }
+}
+

@@ -1,0 +1,61 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-pomodoro-sessions-table
+      author: do-it
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: pomodoro_sessions
+      changes:
+        - createTable:
+            tableName: pomodoro_sessions
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: duration_minutes
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: started_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: completed_at
+                  type: TIMESTAMP
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: todo_id
+                  type: BIGINT
+        - addForeignKeyConstraint:
+            baseTableName: pomodoro_sessions
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_pomodoro_sessions_user_id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: pomodoro_sessions
+            baseColumnNames: todo_id
+            referencedTableName: todos
+            referencedColumnNames: id
+            constraintName: fk_pomodoro_sessions_todo_id
+            onDelete: SET NULL
+

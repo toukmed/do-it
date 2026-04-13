@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-add-current-status-to-todo-occurrences
+      author: do-it
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: todo_occurrences
+                columnName: current_status
+      changes:
+        - addColumn:
+            tableName: todo_occurrences
+            columns:
+              - column:
+                  name: current_status
+                  type: VARCHAR(50)
+                  remarks: "Live status of this specific occurrence (independent from the parent todo status)"
+

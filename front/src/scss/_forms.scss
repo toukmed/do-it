@@ -1,0 +1,106 @@
+// ─── Forms ──────────────────────────────────────────────────────────────────
+@use 'mixins' as m;
+
+// ── Form group wrapper ─────────────────────────────────────────────────────
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+// ── Label ─────────────────────────────────────────────────────────────────
+// Replaces: "block text-sm font-medium text-gray-700 dark:text-gray-300" (×19)
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+// ── Base field ────────────────────────────────────────────────────────────
+// Replaces the massive repeated input/select/textarea class string (×14+)
+.form-input,
+.form-select,
+.form-textarea {
+  @include m.field-base;
+  margin-top: var(--space-1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+// ── Error message ─────────────────────────────────────────────────────────
+.form-error {
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+  margin-top: var(--space-1);
+}
+
+.form-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+// ── Range slider ──────────────────────────────────────────────────────────
+.form-range {
+  width: 100%;
+  height: 6px;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-full);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  accent-color: var(--color-primary);
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    border: 2px solid white;
+  }
+
+  &.range--success { accent-color: var(--color-success); }
+  &.range--warning { accent-color: var(--color-warning); }
+}
+
+.form-range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+
+  span {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+}
+
+// ── Section divider with title ─────────────────────────────────────────────
+.form-section {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+
+  h4 {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-3) 0;
+  }
+}
+
+// ── Inline label-value row (used in settings sliders) ─────────────────────
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
